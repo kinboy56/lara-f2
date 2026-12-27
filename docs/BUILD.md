@@ -36,8 +36,8 @@ shasum -a 256 lara-f2.ipa > lara-f2.ipa.sha256
 ```bash
 APP=/tmp/lara_dd/Build/Products/Release-iphoneos/lara.app
 plutil -p "$APP/Info.plist" | grep -E 'CFBundleShortVersionString|CFBundleVersion'  # 1.0.17 / 18
-ls "$APP"/{en,zh-Hans,zh-Hant}.lproj/Localizable.strings
-plutil -lint "$APP"/{en,zh-Hans,zh-Hant}.lproj/Localizable.strings
+ls "$APP"/{en,ja,zh-Hans,zh-Hant}.lproj/Localizable.strings
+plutil -lint "$APP"/{en,ja,zh-Hans,zh-Hant}.lproj/Localizable.strings
 strings -a "$APP/lara" | grep -c 'Language Changed'    # 1
 strings -a "$APP/lara" | grep -c 'PROFILE SELECTED'    # 1
 ```
@@ -114,8 +114,11 @@ the signed-profile pipeline.
 * `f2leak_tpl.hwx` (21-op read template, 294,912 B) and `leak23.hwx` (23-op write template,
   294,912 B) are copied into the app bundle and patched in memory per load using the signed
   profile `ane_template` and `ane_hwx_cpu_subtype`.
-* `en.lproj`, `zh-Hans.lproj`, `zh-Hant.lproj` contain `Localizable.strings` (English,
-  Simplified Chinese, Traditional Chinese; 735 entries each). English remains the default.
+* `en.lproj`, `ja.lproj`, `zh-Hans.lproj`, `zh-Hant.lproj` contain `Localizable.strings`
+  (English, Japanese, Simplified Chinese, Traditional Chinese; 745 entries each for English
+  and Chinese, 1,885 entries for Japanese including additional UI strings not yet in the
+  English/Chinese tables: Cyanide/Fluidity port strings, data-driven labels, and status
+  messages). English remains the default.
   Settings → Language can override the app language (stored in `AppleLanguages`; restart
   lara to apply; removing the override restores system default).
 * No offsets profiles are bundled; the app fetches and caches signed profiles at runtime.

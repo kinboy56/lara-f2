@@ -120,12 +120,15 @@ Deep dives:
 ### Localization (new in v1.0.17)
 
 * English remains the default and source language; all UI strings fall back to English.
-* **Simplified Chinese (`zh-Hans`)** and **Traditional Chinese (`zh-Hant`)** localizations
-  shipped as standard `Localizable.strings` resources (735 entries each; covers main screen,
-  Settings/About/Credits, alerts, status/progress messages, tweak sections, labels, warnings).
-* **Settings → Language** picker: Follow System (default), English, 简体中文 (Simplified
-  Chinese), 繁體中文 (Traditional Chinese). The choice is stored in `AppleLanguages` and
-  takes effect after restarting lara; removing it restores system-language selection.
+* **Japanese (`ja`)**, **Simplified Chinese (`zh-Hans`)** and **Traditional Chinese (`zh-Hant`)**
+  localizations shipped as standard `Localizable.strings` resources (English and Chinese:
+  745 entries each; covers main screen, Settings/About/Credits, alerts, status/progress
+  messages, tweak sections, labels, warnings). Japanese has 1,885 entries: the 745 English
+  keys plus additional UI strings not yet in the English/Chinese tables (including
+  Cyanide/Fluidity port strings, data-driven labels, and status messages).
+* **Settings → Language** picker: Follow System (default), English, 日本語 (Japanese), 简体中文
+  (Simplified Chinese), 繁體中文 (Traditional Chinese). The choice is stored in `AppleLanguages`
+  and takes effect after restarting lara; removing it restores system-language selection.
 * Probe/log format strings and binary markers are untouched; no upstream exploit-name
   strings are present in source or binary.
 
@@ -193,7 +196,7 @@ Localization and marker verification on the built app:
 ```bash
 APP=/tmp/lara_dd/Build/Products/Release-iphoneos/lara.app
 plutil -p "$APP/Info.plist" | grep -E 'CFBundleShortVersionString|CFBundleVersion'
-plutil -lint "$APP/zh-Hans.lproj/Localizable.strings" "$APP/zh-Hant.lproj/Localizable.strings"
+plutil -lint "$APP/en.lproj/Localizable.strings" "$APP/ja.lproj/Localizable.strings" "$APP/zh-Hans.lproj/Localizable.strings" "$APP/zh-Hant.lproj/Localizable.strings"
 strings -a "$APP/lara" | grep -c 'Language Changed'    # marker present
 strings -a "$APP/lara" | grep -c 'PROFILE SELECTED'    # marker present
 ```
@@ -225,7 +228,7 @@ lara/
     Logger.swift, zipmgr.swift, tweaks/
   views/                        SwiftUI screens (app, tweaks, file manager, settings)
   PartyUI/                      reusable UI components
-  en.lproj / zh-Hans.lproj / zh-Hant.lproj   Localizable.strings (English, Simplified, Traditional)
+  en.lproj / ja.lproj / zh-Hans.lproj / zh-Hant.lproj   Localizable.strings (English, Japanese, Simplified, Traditional)
 docs/                           EXPLOITATION, POST_EXPLOIT_SBX_VFS, LIBKRW_API, REMOTECALL, ...
 scripts/, lara.xcodeproj        build files
 ```
