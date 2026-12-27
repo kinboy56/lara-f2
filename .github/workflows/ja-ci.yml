@@ -2,7 +2,7 @@ name: ja-ci
 
 on:
   push:
-    branches: [ ci/ja, ci/ja-build ]
+    branches: [ ci/ja, ci/ja-build, ci/ja-build2 ]
   workflow_dispatch:
 
 permissions:
@@ -31,8 +31,8 @@ jobs:
           if-no-files-found: warn
 
   build:
-    if: github.ref_name == 'ci/ja-build'
-    runs-on: macos-26
+    if: github.ref_name == 'ci/ja-build2'
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
