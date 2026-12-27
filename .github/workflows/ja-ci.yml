@@ -55,3 +55,8 @@ jobs:
           name: build-log
           path: build.log
           if-no-files-found: warn
+
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runner ok" && uname -a
