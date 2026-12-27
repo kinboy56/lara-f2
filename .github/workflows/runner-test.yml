@@ -10,7 +10,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ macos-15, macos-14, macos-26, macos-15-intel, xcode-27 ]
+        runner: [ macos-15 ]
     runs-on: ${{ matrix.runner }}
     steps:
-      - run: uname -a && sw_vers && xcodebuild -version
+      - run: |
+          uname -a
+          sw_vers
+          xcodebuild -version
+          ls /Applications | grep -i xcode || true
+          xcodebuild -showsdks | head -20
