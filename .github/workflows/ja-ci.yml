@@ -1,0 +1,57 @@
+name: ja-ci
+
+on:
+  push:
+    branches: [ ci/ja, ci/ja-build ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    if: github.ref_name == 'ci/ja'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Export localizations
+        run: |
+          mkdir -p out
+          xcodebuild -exportLocalizations -project lara.xcodeproj -scheme lara \
+            -localizationPath out -exportLanguage en > out/export.log 2>&1 || true
+          tail -40 out/export.log
+          find out -type f | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xliff
+          path: out/
+          if-no-files-found: warn
+
+  build:
+    if: github.ref_name == 'ci/ja-build'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Install ldid
+        run: brew install ldid
+      - name: Build IPA
+        run: |
+          chmod +x scripts/build_ipa.sh
+          ./scripts/build_ipa.sh 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lara-ipa
+          path: build/lara.ipa
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: warn
